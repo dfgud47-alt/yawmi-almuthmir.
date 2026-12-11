@@ -1,0 +1,18 @@
+{
+  "name": "يومي المثمر",
+  "short_name": "يومي المثمر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f3e9",
+  "theme_color": "#183b2b",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

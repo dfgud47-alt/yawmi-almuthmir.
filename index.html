@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b2b">
+  <meta name="description" content="يومي المثمر — رتّبي وقتك، قسّمي مهامك، وابدئي بخطوة صغيرة.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <title>يومي المثمر</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/icon.png" alt="" class="brand-icon">
+        <div><strong>يومي المثمر</strong><small>خطوة هادئة تصنع فرقاً</small></div>
+      </div>
+      <div class="date-chip" id="todayLabel"></div>
+    </header>
+
+    <main>
+      <section class="welcome panel">
+        <div class="welcome-copy">
+          <span class="eyebrow">أهلاً بك في مساحتك الهادئة</span>
+          <h1>كل إنجاز يبدأ<br><em>بخطوة صغيرة</em></h1>
+          <p id="dailyQuote">لا تنظري إلى حجم المهمة؛ اختاري خطوتك القادمة فقط.</p>
+          <button class="btn btn-light" data-tab="tasks">لنبدأ بخطوة</button>
+        </div>
+        <img class="companion" src="assets/companion.png" alt="رفيقتك المختمرة بالنقاب تكتب في دفترها">
+      </section>
+
+      <nav class="tabs" aria-label="أقسام التطبيق">
+        <button class="tab active" data-tab="home">الرئيسية</button>
+        <button class="tab" data-tab="tasks">مهامي</button>
+        <button class="tab" data-tab="timer">وقتي</button>
+        <button class="tab" data-tab="stats">إحصاءاتي</button>
+      </nav>
+
+      <section class="view active" id="home">
+        <div class="section-heading"><div><span class="eyebrow">مساحة اليوم</span><h2>ماذا ننجز اليوم؟</h2></div><span class="leaf-mark">✦</span></div>
+        <div class="summary-grid">
+          <article class="mini-card"><span>مهام اليوم</span><b id="homeTaskCount">0</b><small>مهمة أضفتِها</small></article>
+          <article class="mini-card"><span>خطوات مكتملة</span><b id="homeDoneCount">0</b><small>تقدمك يستحق التقدير</small></article>
+          <article class="mini-card"><span>وقت التركيز</span><b id="homeFocus">0 د</b><small>هذا اليوم</small></article>
+        </div>
+        <div class="panel soft-panel">
+          <div class="section-heading compact"><div><span class="eyebrow">ابدئي بالأهم</span><h3>خطوتك التالية</h3></div><button class="text-btn" data-tab="tasks">كل المهام ←</button></div>
+          <div id="nextTask" class="next-task empty">لم تضيفي مهام بعد. اكتبي مهمة واحدة تريدين الاقتراب منها.</div>
+        </div>
+        <div class="kind-note"><span class="spark">✧</span><div><strong>تذكير لطيف</strong><p>ليس عليك إنهاء كل شيء اليوم. يكفي أن تمنحي المهمة بداية صادقة.</p></div></div>
+      </section>
+
+      <section class="view" id="tasks">
+        <div class="section-heading"><div><span class="eyebrow">قسّميها لتصبح أيسر</span><h2>مهامي الكبيرة</h2></div><span class="leaf-mark">❋</span></div>
+        <form id="taskForm" class="panel form-panel">
+          <label for="taskTitle">ما المهمة التي تريدين إنجازها؟</label>
+          <div class="input-row"><input id="taskTitle" maxlength="100" placeholder="مثلاً: تصحيح البحث" required><button class="btn" type="submit">إضافة</button></div>
+          <p class="hint">أضيفي المهمة الكبيرة أولاً، ثم جزّئيها إلى خطوات صغيرة.</p>
+        </form>
+        <div id="taskList" class="task-list"></div>
+        <div class="kind-note"><span class="spark">✧</span><div><strong>لا بأس بالتدرّج</strong><p>يمكنك إنجاز خطوة واحدة ثم العودة لاحقاً. لا يوجد سباق.</p></div></div>
+      </section>
+
+      <section class="view" id="timer">
+        <div class="section-heading"><div><span class="eyebrow">وقت هادئ لنفسك</span><h2>مؤقّت التركيز</h2></div><span class="leaf-mark">◷</span></div>
+        <div class="timer-card panel">
+          <label for="timerTask">أعمل الآن على</label>
+          <input id="timerTask" placeholder="اكتبي اسم المهمة (اختياري)">
+          <div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><span id="timerStatus">جلسة تركيز</span></div></div>
+          <div class="timer-actions"><button class="btn" id="startTimer">ابدئي</button><button class="btn btn-outline" id="pauseTimer">إيقاف مؤقت</button><button class="btn btn-ghost" id="resetTimer">إعادة</button></div>
+          <div class="timer-presets"><button data-min="15">15 دقيقة</button><button class="selected" data-min="25">25 دقيقة</button><button data-min="40">40 دقيقة</button></div>
+          <p class="hint center">عند انتهاء الجلسة سيُضاف وقتها إلى إحصاءاتك.</p>
+        </div>
+      </section>
+
+      <section class="view" id="stats">
+        <div class="section-heading"><div><span class="eyebrow">تقدّمك بهدوء</span><h2>إحصاءاتي</h2></div><span class="leaf-mark">❧</span></div>
+        <div class="summary-grid stats-grid">
+          <article class="mini-card"><span>وقت التركيز الكلي</span><b id="totalFocus">0 د</b><small>منذ بدء استخدامك</small></article>
+          <article class="mini-card"><span>المهام المكتملة</span><b id="totalDone">0</b><small>إنجازاتك تتراكم</small></article>
+        </div>
+        <div class="panel soft-panel"><h3>سجل وقتك</h3><div id="sessionLog" class="session-log"><p class="empty">ستظهر جلسات التركيز هنا بعد إتمامها.</p></div></div>
+        <button id="clearData" class="text-btn danger">مسح بيانات التطبيق من هذا الجهاز</button>
+      </section>
+    </main>
+    <footer>بخطوات صغيرة، وبقلب مطمئن 🌿</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
